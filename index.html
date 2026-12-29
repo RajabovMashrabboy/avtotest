@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avtotest avtomaktabi</title>
+<meta name="claude:search" content="Avtotest avtomaktabining o‘zbek tilidagi bir sahifali sayti. Aloqa ma’lumotlari va yo‘l qoidalari bo‘yicha mini-test bor. Ko‘k va sariq rangli driving school landing page.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6fb;--card:#fff;--ink:#0b2a63;--text:#1c2740;--blue:#0b2a63;--on:#fff;--yellow:#ffc61a;--ok:#146c36;--no:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a1226;--card:#14203d;--ink:#fff;--text:#dbe3f5;--ok:#7bd69a;--no:#ff9d94}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a1226;--card:#14203d;--ink:#fff;--text:#dbe3f5;--ok:#7bd69a;--no:#ff9d94}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 Onest,Arial,sans-serif}
+.w{max-width:680px;margin:auto;padding:0 20px}
+header{background:var(--blue);color:var(--on);padding:28px 0 0}
+h1,h2{font-family:Unbounded,Arial,sans-serif;line-height:1.2}
+h1{font-size:clamp(30px,9vw,54px);margin:28px 0 12px}
+h2{color:var(--ink);font-size:23px;margin:44px 0 14px}
+.btn{display:inline-block;background:var(--yellow);color:#0b2a63;font-weight:600;text-decoration:none;padding:14px 24px;border-radius:10px;margin:8px 0 30px}
+.road{height:26px;background:#22262e repeating-linear-gradient(90deg,var(--yellow) 0 36px,transparent 36px 64px) center/100% 5px no-repeat}
+ol{padding-left:22px}li{margin-bottom:10px}
+.card{background:var(--card);border-radius:14px;padding:18px}
+button{display:block;width:100%;text-align:left;margin-top:10px;padding:13px;border:2px solid var(--ink);background:transparent;color:var(--text);border-radius:10px;font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+#msg{font-weight:600;min-height:26px}
+footer{margin-top:44px;background:var(--blue);color:var(--on);padding:30px 0}
+footer a.tel{display:block;color:var(--yellow);font:700 28px Unbounded,Arial,sans-serif;text-decoration:none}
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<header>
+<div class="w">
+<strong>Avtotest avtomaktabi</strong>
+<h1>Passajirlik yetar, rulga o‘ting!</h1>
+<p>Uchqo‘rg‘on tumanida haydovchilikni o‘rganing.</p>
+<a class="btn" href="tel:+998973734646">Qo‘ng‘iroq qilish</a>
+</div>
+<div class="road"></div>
+</header>
+<main class="w">
+<h2>Qanday boshlanadi?</h2>
+<ol>
+<li>Bizga qo‘ng‘iroq qiling.</li>
+<li>Toifa (категория), narx va dars vaqtini so‘rang.</li>
+<li>Kerakli hujjatlarni bilib oling va o‘qishga yoziling.</li>
+</ol>
+<h2>O‘zingizni sinab ko‘ring</h2>
+<div class="card">
+<p id="q"></p>
+<div id="a"></div>
+<p id="msg" aria-live="polite"></p>
+<button id="next" hidden>Keyingi savol</button>
+</div>
+</main>
+<footer>
+<div class="w">
+<p>Murojaat uchun</p>
+<a class="tel" href="tel:+998973734646">97-373-46-46</a>
+<p>Namangan viloyati, Uchqo‘rg‘on tumani, Oxunboboyev ko‘chasi</p>
+<p>Instagram: <a style="color:var(--yellow)" href="https://instagram.com/avtotestuchqurgon">@avtotestuchqurgon</a></p>
+</div>
+</footer>
+<script>
+if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}
+const Q=[
+["Svetoforning qizil chirog‘i nimani bildiradi?",["Harakatlanish taqiqlanadi","Tezlikni oshirish kerak","Yo‘l ochiq"],0],
+["Uchi pastga qaragan uchburchak belgi nimani bildiradi?",["To‘xtash taqiqlanadi","Yo‘l bering","Asosiy yo‘l"],1],
+["Teng ahamiyatli, tartibga solinmagan chorrahada relssiz transport haydovchisi kimga yo‘l beradi?",["Chapdan kelayotganga","O‘ngdan yaqinlashayotganga","Hech kimga"],1]];
+let i=0,s=0;const $=id=>document.getElementById(id);
+function show(){const[q,o,c]=Q[i];$("q").textContent=(i+1)+"/"+Q.length+". "+q;$("msg").textContent="";$("next").hidden=true;$("a").innerHTML="";
+o.forEach((t,n)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{[...$("a").children].forEach(x=>x.disabled=true);if(n===c)s++;const m=$("msg");m.style.color=n===c?"var(--ok)":"var(--no)";m.textContent=n===c?"To‘g‘ri!":"Noto‘g‘ri. Javob: "+o[c];if(i===Q.length-1){m.textContent+=" Natija: "+s+"/"+Q.length;$("next").textContent="Qayta boshlash"}else $("next").textContent="Keyingi savol";$("next").hidden=false};$("a").append(b)})}
+$("next").onclick=()=>{i=(i+1)%Q.length;if(!i)s=0;show()};show();
+</script>
+</body>
+</html>
