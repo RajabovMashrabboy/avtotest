@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Avtotest avtomaktabi</title>
+<title>Avtotest</title>
 <meta name="claude:search" content="Avtotest avtomaktabining o‘zbek tilidagi bir sahifali sayti. Aloqa ma’lumotlari va yo‘l qoidalari bo‘yicha mini-test bor. Ko‘k va sariq rangli driving school landing page.">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Onest:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -26,13 +26,39 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-off
 #msg{font-weight:600;min-height:26px}
 footer{margin-top:44px;background:var(--blue);color:var(--on);padding:30px 0}
 footer a.tel{display:block;color:var(--yellow);font:700 28px Unbounded,Arial,sans-serif;text-decoration:none}
+.w{max-width:960px}
+html{scroll-behavior:smooth}
+nav{display:flex;gap:18px;margin-top:10px}nav a{color:var(--yellow);text-decoration:none;font-weight:600}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grid h3{margin:0 0 6px;color:var(--ink)}.grid p{margin:0}
+details{background:var(--card);border-radius:12px;padding:14px;margin-bottom:10px}summary{font-weight:600;cursor:pointer}
+#intro{position:fixed;inset:0;z-index:9;background:#0b2a63;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+#intro button{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom,0px));right:20px;width:auto;color:#fff;border-color:#fff;background:#0b2a63}
+#intro .stage{position:relative;width:100%;height:110px}
+#intro b{display:block;text-align:center;font:700 clamp(36px,11vw,72px)/110px Unbounded,Arial,sans-serif;animation:show 2.4s .4s linear both}
+#intro .car{position:absolute;top:14px;left:0;font-size:64px;line-height:1;white-space:nowrap;animation:drive 3s .4s linear both}
+#intro .road{width:100%}
+#intro .hi{font-size:22px;animation:up 1s 3s both}
+@keyframes show{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes drive{from{left:100%}to{left:-25%}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
+<div id="intro">
+<div class="stage"><b>AVTOTEST</b><span class="car" aria-hidden="true">🚗💨</span></div>
+<div class="road"></div>
+<p class="hi">Xush kelibsiz!</p>
+<video src="intro.mp4" muted autoplay playsinline onplaying="this.style.opacity=1"></video>
+<button id="skip">O‘tkazib yuborish</button>
+</div>
+<script>const intro=document.getElementById("intro");document.getElementById("skip").onclick=()=>intro.remove();setTimeout(()=>intro.remove(),5000)</script>
 <header>
 <div class="w">
-<strong>Avtotest avtomaktabi</strong>
+<strong>Avtotest</strong>
+<nav><a href="#yonalish">Darslar</a><a href="#test">Test</a><a href="#manzil">Manzil</a></nav>
 <h1>Passajirlik yetar, rulga o‘ting!</h1>
 <p>Uchqo‘rg‘on tumanida haydovchilikni o‘rganing.</p>
 <a class="btn" href="tel:+998973734646">Qo‘ng‘iroq qilish</a>
@@ -40,38 +66,70 @@ footer a.tel{display:block;color:var(--yellow);font:700 28px Unbounded,Arial,san
 <div class="road"></div>
 </header>
 <main class="w">
+<h2 id="yonalish">Nimalarni o‘rganasiz?</h2>
+<div class="grid"><div class="card"><h3>📚 Nazariya</h3><p>Yo‘l harakati qoidalari, belgilar va chiziqlar.</p></div><div class="card"><h3>🚘 Amaliyot</h3><p>Rulni boshqarish, manevr va to‘xtab turish.</p></div><div class="card"><h3>🦺 Xavfsizlik</h3><p>Kamar, masofa va yo‘lda diqqat.</p></div><div class="card"><h3>📝 Imtihonga tayyorlov</h3><p>Test savollari ustida mashq qilish.</p></div></div>
+<h2>Yangi haydovchiga maslahatlar</h2>
+<div class="grid"><div class="card"><h3>👀 Ko‘zgular</h3><p>Manevrdan oldin ko‘zgularga qarang.</p></div><div class="card"><h3>📏 Masofa</h3><p>Oldingi mashinadan yetarli oraliq saqlang.</p></div><div class="card"><h3>📵 Telefon</h3><p>Rulda telefonni chetga qo‘ying.</p></div></div>
 <h2>Qanday boshlanadi?</h2>
 <ol>
 <li>Bizga qo‘ng‘iroq qiling.</li>
 <li>Toifa (категория), narx va dars vaqtini so‘rang.</li>
 <li>Kerakli hujjatlarni bilib oling va o‘qishga yoziling.</li>
 </ol>
-<h2>O‘zingizni sinab ko‘ring</h2>
+<h2 id="test">O‘zingizni sinab ko‘ring</h2>
 <div class="card">
+<progress id="bar" value="0" max="10" style="width:100%" aria-label="Test jarayoni"></progress>
 <p id="q"></p>
 <div id="a"></div>
 <p id="msg" aria-live="polite"></p>
 <button id="next" hidden>Keyingi savol</button>
 </div>
+<h2>Ko‘p so‘raladigan savollar</h2>
+<details><summary>Narxi qancha?</summary><p>Aniq narxni telefon orqali so‘rang.</p></details>
+<details><summary>Qanday hujjatlar kerak?</summary><p>Ro‘yxatni yozilishdan oldin telefon orqali aniqlang.</p></details>
+<details><summary>Dars vaqtlari qanday?</summary><p>Qulay vaqtni qo‘ng‘iroq qilib kelishib oling.</p></details>
+<h2 id="manzil">📍 Manzilimiz</h2>
+<div class="card"><p>Namangan viloyati, Uchqo‘rg‘on tumani, Oxunboboyev ko‘chasi</p>
+<a class="btn" style="margin-bottom:0" target="_blank" rel="noopener" href="https://yandex.com/maps/?text=Uchqo%E2%80%98rg%E2%80%98on%2C%20Oxunboboyev%20ko%E2%80%98chasi">Xaritada qidirish</a></div>
 </main>
 <footer>
 <div class="w">
 <p>Murojaat uchun</p>
 <a class="tel" href="tel:+998973734646">97-373-46-46</a>
-<p>Namangan viloyati, Uchqo‘rg‘on tumani, Oxunboboyev ko‘chasi</p>
 <p>Instagram: <a style="color:var(--yellow)" href="https://instagram.com/avtotestuchqurgon">@avtotestuchqurgon</a></p>
 </div>
 </footer>
 <script>
 if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}
 const Q=[
-["Svetoforning qizil chirog‘i nimani bildiradi?",["Harakatlanish taqiqlanadi","Tezlikni oshirish kerak","Yo‘l ochiq"],0],
-["Uchi pastga qaragan uchburchak belgi nimani bildiradi?",["To‘xtash taqiqlanadi","Yo‘l bering","Asosiy yo‘l"],1],
-["Teng ahamiyatli, tartibga solinmagan chorrahada relssiz transport haydovchisi kimga yo‘l beradi?",["Chapdan kelayotganga","O‘ngdan yaqinlashayotganga","Hech kimga"],1]];
-let i=0,s=0;const $=id=>document.getElementById(id);
-function show(){const[q,o,c]=Q[i];$("q").textContent=(i+1)+"/"+Q.length+". "+q;$("msg").textContent="";$("next").hidden=true;$("a").innerHTML="";
-o.forEach((t,n)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{[...$("a").children].forEach(x=>x.disabled=true);if(n===c)s++;const m=$("msg");m.style.color=n===c?"var(--ok)":"var(--no)";m.textContent=n===c?"To‘g‘ri!":"Noto‘g‘ri. Javob: "+o[c];if(i===Q.length-1){m.textContent+=" Natija: "+s+"/"+Q.length;$("next").textContent="Qayta boshlash"}else $("next").textContent="Keyingi savol";$("next").hidden=false};$("a").append(b)})}
-$("next").onclick=()=>{i=(i+1)%Q.length;if(!i)s=0;show()};show();
+["🔴 Svetoforning qizil chirog‘i nimani bildiradi?","Harakatlanish taqiqlanadi","Tezlikni oshirish kerak","Yo‘l ochiq"],
+["🟡 Sariq chiroq odatda nimani bildiradi?","Harakat taqiqlanadi, signal almashmoqda","Tezlashib o‘tib ketish kerak","To‘xtab turishga joy bor"],
+["🟢 Yashil chiroq miltillasa-chi?","Tez orada taqiqlovchi signal yonadi","Svetofor buzilgan","Ortga qaytish mumkin"],
+["🔻 Uchi pastga qaragan uchburchak belgi?","Yo‘l bering","Asosiy yo‘l","To‘xtash taqiqlanadi"],
+["🛑 STOP belgisida nima qilasiz?","Albatta to‘liq to‘xtayman","Sekinlab o‘tib ketaman","Signal chalib o‘taman"],
+["⛔ Qizil doira ichida oq chiziq nimani bildiradi?","Kirish taqiqlangan","To‘xtab turish joyi","Bir tomonlama yo‘l boshi"],
+["🔶 Sariq romb belgisi?","Asosiy yo‘l","Yo‘l ta’miri","Xavfli burilish"],
+["🔀 Teng ahamiyatli, tartibga solinmagan chorrahada relssiz transport kimga yo‘l beradi?","O‘ngdan yaqinlashayotganga","Chapdan kelayotganga","Hech kimga"],
+["👮 Tartibga soluvchi va svetofor ishorasi zid bo‘lsa, qaysi biriga bo‘ysunasiz?","Tartibga soluvchiga","Svetoforga","O‘zim tanlayman"],
+["🚶 Tartibga solinmagan piyodalar o‘tish joyida o‘tayotgan odam bor. Nima qilasiz?","Yo‘l beraman","Signal chalib o‘taman","Aylanib o‘tib ketaman"],
+["💺 Xavfsizlik kamarini kim taqishi kerak?","Haydovchi ham, yo‘lovchilar ham","Faqat haydovchi","Faqat shahardan tashqarida"],
+["📱 Harakat paytida telefon qo‘ng‘iroq qildi. Nima qilasiz?","Xavfsiz joyda to‘xtab gaplashaman","Bir qo‘lda ushlab gaplashaman","Xabar yozib javob beraman"],
+["🚑 Ko‘k mayoqchasi va sirenasi yoqilgan tez yordam kelyapti. Nima qilasiz?","Yo‘l beraman","U bilan poyga qilaman","O‘z yo‘limda davom etaman"],
+["➖ Yaxlit (uzluksiz) oq chiziqni kesib, quvib o‘tish mumkinmi?","Yo‘q, mumkin emas","Ha, shoshilsam","Ha, kechasi"],
+["➗ Uzuq-uzuq chiziq nimani bildiradi?","Xavfsiz bo‘lsa, kesib o‘tish mumkin","Kesib o‘tish umuman taqiqlanadi","Faqat avtobuslar uchun"],
+["🚸 Piyodalar o‘tish joyida quvib o‘tish mumkinmi?","Yo‘q, taqiqlanadi","Ha, signal bersam","Ha, sekin bo‘lsa"],
+["↪️ Burilish signali qachon yoqiladi?","Manevrni boshlashdan oldin","Burilib bo‘lgach","Faqat kechasi"],
+["⚠️ Yo‘lda majburan to‘xtab qoldingiz. Birinchi navbatda?","Avariya chirog‘ini yoqaman","Kapotni ochib o‘tiraveraman","Uzoq chiroqni yoqaman"],
+["🌧 Ho‘l yo‘lda tormoz masofasi qanday bo‘ladi?","Uzayadi","Qisqaradi","O‘zgarmaydi"],
+["🍷 Ichkilik ichgan bo‘lsangiz, rulga o‘tirasizmi?","Yo‘q, aslo","Ha, sekin haydasam","Ha, yaqin joy bo‘lsa"]];
+let L,i,s;const $=id=>document.getElementById(id);
+const mix=a=>{for(let n=a.length-1;n>0;n--){const k=Math.floor(Math.random()*(n+1));[a[n],a[k]]=[a[k],a[n]]}return a};
+function add(t,f){const b=document.createElement("button");b.textContent=t;b.onclick=f;$("a").append(b)}
+function menu(){$("q").textContent="🏁 Haydovchilik imtihoniga tayyormisiz? Marrani tanlang:";$("a").innerHTML="";$("msg").textContent="";$("next").hidden=true;$("bar").value=0;
+[[10,"🚗 Tezkor test: 10 savol"],[20,"🏆 Katta sinov: 20 savol"]].forEach(([n,t])=>add(t,()=>{L=mix([...Q]).slice(0,n);i=s=0;show()}))}
+function show(){const[q,c,...w]=L[i];$("q").textContent=(i+1)+"/"+L.length+". "+q;$("a").innerHTML="";$("msg").textContent="";$("next").hidden=true;$("bar").max=L.length;$("bar").value=i;
+mix([c,...w]).forEach(t=>add(t,()=>{[...$("a").children].forEach(x=>x.disabled=true);const ok=t===c;if(ok)s++;$("bar").value=i+1;const m=$("msg");m.style.color=ok?"var(--ok)":"var(--no)";m.textContent=ok?"✅ To‘g‘ri!":"❌ To‘g‘ri javob: "+c;const end=i===L.length-1;if(end){const p=s/L.length;m.textContent+=" Natija: "+s+"/"+L.length+". "+(p>=.9?"🏆 Zo‘r haydovchi!":p>=.7?"👍 Yaxshi, yana biroz mashq!":"📚 Darsga kelish vaqti!")}$("next").textContent=end?"🔁 Qayta boshlash":"Keyingi savol ➡️";$("next").hidden=false}))}
+$("next").onclick=()=>{if(i===L.length-1)menu();else{i++;show()}};menu();
 </script>
 </body>
 </html>
