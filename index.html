@@ -36,19 +36,29 @@ details{background:var(--card);border-radius:12px;padding:14px;margin-bottom:10p
 #intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 #intro button{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom,0px));right:20px;width:auto;color:#fff;border-color:#fff;background:#0b2a63}
 #intro .stage{position:relative;width:100%;height:110px}
-#intro b{display:block;text-align:center;font:700 clamp(36px,11vw,72px)/110px Unbounded,Arial,sans-serif;animation:show 2.4s .4s linear both}
+#intro b{display:block;text-align:center;font:700 clamp(36px,11vw,72px)/110px Unbounded,Arial,sans-serif;animation:show 1.8s .5s linear both}
 #intro .car{position:absolute;top:14px;left:0;font-size:64px;line-height:1;white-space:nowrap;animation:drive 3s .4s linear both}
 #intro .road{width:100%}
 #intro .hi{font-size:22px;animation:up 1s 3s both}
+#intro{background:linear-gradient(#050b1f,#0b2a63 55%,#31518f)}
+#intro .stage{height:200px}
+#intro b{line-height:80px}
+#intro svg.car{top:86px;width:240px;height:100px;overflow:visible}
+#intro .road{height:70px;background:linear-gradient(90deg,#ffc61a 0 40px,transparent 40px 80px) 0 50%/80px 6px repeat-x,#1b1e25;animation:move .5s linear infinite;margin-top:-6px}
+#intro .wh{animation:spin .4s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+@keyframes move{to{background-position:80px 50%}}
 @keyframes show{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
-@keyframes drive{from{left:100%}to{left:-25%}}
+@keyframes drive{from{left:100%}to{left:-250px}}
 @keyframes up{from{opacity:0;transform:translateY(30px)}}
+input,select{display:block;width:100%;margin:6px 0 12px;padding:13px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
+#yform button{background:var(--yellow);color:#0b2a63;font-weight:600;text-align:center}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
 <div id="intro">
-<div class="stage"><b>AVTOTEST</b><span class="car" aria-hidden="true">🚗💨</span></div>
+<div class="stage"><b>AVTOTEST</b><svg class="car" viewBox="0 0 240 100" aria-hidden="true"><defs><linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b5e"/><stop offset=".45" stop-color="#d7261e"/><stop offset="1" stop-color="#7c0f0b"/></linearGradient><linearGradient id="beam" x1="1" x2="0"><stop offset="0" stop-color="#fff6c2" stop-opacity=".8"/><stop offset="1" stop-color="#fff6c2" stop-opacity="0"/></linearGradient></defs><ellipse cx="124" cy="93" rx="112" ry="6" fill="#000" opacity=".45"/><path d="M12 56L-90 40V84L12 66Z" fill="url(#beam)"/><path d="M10 74Q6 54 30 50L68 43Q92 17 128 16Q165 15 190 41L222 47Q235 52 232 74Z" fill="url(#paint)"/><path d="M78 43Q96 23 122 22V43ZM129 22Q161 21 180 43H129Z" fill="#a9d8f5"/><path d="M126 45V72" stroke="#7c0f0b" stroke-width="1.5"/><rect x="134" y="50" width="13" height="3" rx="1.5" fill="#eee"/><path d="M12 56h12v8H10Z" fill="#fff6c2"/><rect x="225" y="54" width="7" height="10" rx="2" fill="#ff2a1a"/><g transform="translate(56 74)"><circle r="19" fill="#111"/><g class="wh"><circle r="11" fill="#c9ced6"/><path d="M-11 0H11M0-11V11M-8-8L8 8M-8 8L8-8" stroke="#555d69" stroke-width="2.5"/></g><circle r="3" fill="#333"/></g><g transform="translate(187 74)"><circle r="19" fill="#111"/><g class="wh"><circle r="11" fill="#c9ced6"/><path d="M-11 0H11M0-11V11M-8-8L8 8M-8 8L8-8" stroke="#555d69" stroke-width="2.5"/></g><circle r="3" fill="#333"/></g></svg></div>
 <div class="road"></div>
 <p class="hi">Xush kelibsiz!</p>
 <video src="intro.mp4" muted autoplay playsinline onplaying="this.style.opacity=1"></video>
@@ -58,7 +68,7 @@ details{background:var(--card);border-radius:12px;padding:14px;margin-bottom:10p
 <header>
 <div class="w">
 <strong>Avtotest</strong>
-<nav><a href="#yonalish">Darslar</a><a href="#test">Test</a><a href="#manzil">Manzil</a></nav>
+<nav><a href="#yonalish">Darslar</a><a href="#test">Test</a><a href="#yozilish">Yozilish</a><a href="#manzil">Manzil</a></nav>
 <h1>Passajirlik yetar, rulga o‘ting!</h1>
 <p>Uchqo‘rg‘on tumanida haydovchilikni o‘rganing.</p>
 <a class="btn" href="tel:+998973734646">Qo‘ng‘iroq qilish</a>
@@ -84,19 +94,27 @@ details{background:var(--card);border-radius:12px;padding:14px;margin-bottom:10p
 <p id="msg" aria-live="polite"></p>
 <button id="next" hidden>Keyingi savol</button>
 </div>
+<h2 id="yozilish">📝 Onlayn yozilish</h2>
+<form id="yform" class="card">
+<label>Ismingiz<input id="ism" required autocomplete="name"></label>
+<label>Telefon raqamingiz<input id="tel" type="tel" required autocomplete="tel" placeholder="+998"></label>
+<label>Qulay vaqt<select id="vaqt"><option>Ertalab</option><option>Tushdan keyin</option><option>Kechqurun</option></select></label>
+<button type="submit">Telegram orqali yuborish</button>
+<p>Telegram ochiladi. Ariza yetib borishi uchun u yerda “Yuborish” tugmasini bosing.</p>
+</form>
 <h2>Ko‘p so‘raladigan savollar</h2>
 <details><summary>Narxi qancha?</summary><p>Aniq narxni telefon orqali so‘rang.</p></details>
 <details><summary>Qanday hujjatlar kerak?</summary><p>Ro‘yxatni yozilishdan oldin telefon orqali aniqlang.</p></details>
 <details><summary>Dars vaqtlari qanday?</summary><p>Qulay vaqtni qo‘ng‘iroq qilib kelishib oling.</p></details>
 <h2 id="manzil">📍 Manzilimiz</h2>
 <div class="card"><p>Namangan viloyati, Uchqo‘rg‘on tumani, Oxunboboyev ko‘chasi</p>
-<a class="btn" style="margin-bottom:0" target="_blank" rel="noopener" href="https://yandex.com/maps/?text=Uchqo%E2%80%98rg%E2%80%98on%2C%20Oxunboboyev%20ko%E2%80%98chasi">Xaritada qidirish</a></div>
+<a class="btn" style="margin-bottom:0" target="_blank" rel="noopener" id="map" href="https://www.google.com/maps/search/?api=1&amp;query=Oxunboboyev+ko%27chasi%2C+Uchqo%27rg%27on%2C+Namangan+viloyati%2C+Uzbekistan">Xaritada qidirish</a></div>
 </main>
 <footer>
 <div class="w">
 <p>Murojaat uchun</p>
 <a class="tel" href="tel:+998973734646">97-373-46-46</a>
-<p>Instagram: <a style="color:var(--yellow)" href="https://instagram.com/avtotestuchqurgon">@avtotestuchqurgon</a></p>
+<p>Instagram: <a style="color:var(--yellow)" id="ig" target="_blank" rel="noopener" href="https://www.instagram.com/avtotestuchqurgon/">@avtotestuchqurgon</a></p>
 </div>
 </footer>
 <script>
@@ -130,6 +148,19 @@ function menu(){$("q").textContent="🏁 Haydovchilik imtihoniga tayyormisiz? Ma
 function show(){const[q,c,...w]=L[i];$("q").textContent=(i+1)+"/"+L.length+". "+q;$("a").innerHTML="";$("msg").textContent="";$("next").hidden=true;$("bar").max=L.length;$("bar").value=i;
 mix([c,...w]).forEach(t=>add(t,()=>{[...$("a").children].forEach(x=>x.disabled=true);const ok=t===c;if(ok)s++;$("bar").value=i+1;const m=$("msg");m.style.color=ok?"var(--ok)":"var(--no)";m.textContent=ok?"✅ To‘g‘ri!":"❌ To‘g‘ri javob: "+c;const end=i===L.length-1;if(end){const p=s/L.length;m.textContent+=" Natija: "+s+"/"+L.length+". "+(p>=.9?"🏆 Zo‘r haydovchi!":p>=.7?"👍 Yaxshi, yana biroz mashq!":"📚 Darsga kelish vaqti!")}$("next").textContent=end?"🔁 Qayta boshlash":"Keyingi savol ➡️";$("next").hidden=false}))}
 $("next").onclick=()=>{if(i===L.length-1)menu();else{i++;show()}};menu();
+</script>
+<script>
+document.getElementById("yform").onsubmit=e=>{e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+const url="https://t.me/+998973734646?text="+encodeURIComponent("Assalomu alaykum! O‘qishga yozilmoqchiman.\nIsm: "+v("ism")+"\nTelefon: "+v("tel")+"\nQulay vaqt: "+v("vaqt"));
+const tg=window.Telegram&&Telegram.WebApp;
+if(tg&&tg.initData)tg.openTelegramLink(url);else location.href=url};
+</script>
+<script>
+document.getElementById("ig").onclick=e=>{const tg=window.Telegram&&Telegram.WebApp;if(tg&&tg.initData){e.preventDefault();tg.openLink(e.currentTarget.href)}};
+</script>
+<script>
+document.getElementById("map").onclick=e=>{const tg=window.Telegram&&Telegram.WebApp;if(tg&&tg.initData){e.preventDefault();tg.openLink(e.currentTarget.href)}};
 </script>
 </body>
 </html>
