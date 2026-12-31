@@ -53,6 +53,10 @@ details{background:var(--card);border-radius:12px;padding:14px;margin-bottom:10p
 @keyframes up{from{opacity:0;transform:translateY(30px)}}
 input,select{display:block;width:100%;margin:6px 0 12px;padding:13px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
 #yform button{background:var(--yellow);color:#0b2a63;font-weight:600;text-align:center}
+#a button.good{background:#1e8e3e;border-color:#1e8e3e;color:#fff;font-weight:600;opacity:1}
+#a button.bad{background:#c5221f;border-color:#c5221f;color:#fff;font-weight:600;opacity:1}
+#msg.good,#msg.bad{color:#fff;padding:12px;border-radius:10px;text-align:center}
+#msg.good{background:#1e8e3e}#msg.bad{background:#c5221f}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -139,15 +143,41 @@ const Q=[
 ["↪️ Burilish signali qachon yoqiladi?","Manevrni boshlashdan oldin","Burilib bo‘lgach","Faqat kechasi"],
 ["⚠️ Yo‘lda majburan to‘xtab qoldingiz. Birinchi navbatda?","Avariya chirog‘ini yoqaman","Kapotni ochib o‘tiraveraman","Uzoq chiroqni yoqaman"],
 ["🌧 Ho‘l yo‘lda tormoz masofasi qanday bo‘ladi?","Uzayadi","Qisqaradi","O‘zgarmaydi"],
-["🍷 Ichkilik ichgan bo‘lsangiz, rulga o‘tirasizmi?","Yo‘q, aslo","Ha, sekin haydasam","Ha, yaqin joy bo‘lsa"]];
-let L,i,s;const $=id=>document.getElementById(id);
+["🍷 Ichkilik ichgan bo‘lsangiz, rulga o‘tirasizmi?","Yo‘q, aslo","Ha, sekin haydasam","Ha, yaqin joy bo‘lsa"],
+["🌫 Tumanda qaysi chiroq yoqiladi?", "Yaqin yoki tumanga qarshi chiroq", "Uzoqni yorituvchi chiroq", "Chiroq shart emas"],
+["🌙 Kechasi ro‘paradan mashina kelyapti. Nima qilasiz?", "Yaqin chiroqqa o‘taman", "Uzoq chiroqni yoqib turaman", "Chiroqni o‘chiraman"],
+["😴 Rulda uyqu bosyapti. Eng to‘g‘ri yo‘l?", "Xavfsiz joyda to‘xtab dam olaman", "Musiqani balandlatib ketaveraman", "Tezroq haydayman"],
+["⚽ Yo‘lga to‘p dumalab chiqdi. Nima qilasiz?", "Sekinlayman, ortidan bola chiqishi mumkin", "To‘pni aylanib tez o‘taman", "Signal chalib davom etaman"],
+["❄️ Muzli yo‘lda qanday haydaladi?", "Sekin va ravon", "Keskin tormoz bilan", "Odatdagidan tezroq"],
+["🚂 Temir yo‘l shlagbaumi yopila boshladi.", "To‘xtab kutaman", "Tezlashib o‘tib olaman", "Aylanib o‘taman"],
+["🛤 Temir yo‘l kesishmasida quvib o‘tish mumkinmi?", "Yo‘q, taqiqlanadi", "Ha, poyezd ko‘rinmasa", "Ha, kunduzi"],
+["🔙 Chorrahada orqaga yurish mumkinmi?", "Yo‘q, taqiqlanadi", "Ha, signal bersam", "Ha, sekin bo‘lsa"],
+["💥 Yo‘l-transport hodisasi bo‘ldi. Birinchi ish?", "To‘xtab, avariya chirog‘ini yoqaman", "Joydan ketib qolaman", "Mashinani darhol boshqa joyga suraman"],
+["👀 Ko‘zgu ko‘rsatmaydigan “ko‘r zona”ni qanday tekshirasiz?", "Boshni burib qarayman", "Faqat signal chalaman", "Tekshirish shart emas"],
+["🛞 Shina protektori yeyilgan bo‘lsa?", "Tormoz masofasi uzayadi", "Tormoz masofasi qisqaradi", "Hech narsa o‘zgarmaydi"],
+["👶 Yosh bolani mashinada qanday olib yurish kerak?", "Maxsus bolalar o‘rindig‘ida", "Kattaning quchog‘ida", "Kamarsiz orqa o‘rindiqda"],
+["💨 Tezlik oshsa, tormoz masofasi nima bo‘ladi?", "Ortadi", "Kamayadi", "O‘zgarmaydi"],
+["🏍 Mototsiklchi uchun nima shart?", "Dubulg‘a", "Qora ko‘zoynak", "Quloqchin"],
+["⬆️ Ko‘k doira ichidagi to‘g‘ri yo‘nalish belgisi?", "Faqat to‘g‘riga yurish", "Kirish taqiqlangan", "To‘xtash joyi"],
+["🔵 Qizil hoshiyali doira ichida “50” yozuvi?", "Tezlik 50 km/soatdan oshmasin", "Tezlik kamida 50 bo‘lsin", "50 metrdan keyin burilish"],
+["🅿️ Ko‘k kvadratdagi “P” belgisi?", "To‘xtab turish joyi", "Piyodalar yo‘li", "Yonilg‘i shoxobchasi"],
+["🌡 Dvigatel qizib ketdi. Nima qilasiz?", "To‘xtab, sovishini kutaman", "Radiator qopqog‘ini darhol ochaman", "Tezroq haydab sovutaman"],
+["🚌 Bekatda turgan avtobus yonidan qanday o‘tasiz?", "Sekinlab, piyodalarga e’tibor berib", "Tezlikni oshirib", "Uzluksiz signal chalib"],
+["🐄 Yo‘lda podaga duch keldingiz.", "Sekinlab, ehtiyot bo‘lib o‘taman", "Qattiq signal chalib yorib o‘taman", "Tezlikni oshiraman"]];
+let L,i,s,streak,seen=[];const $=id=>document.getElementById(id);
 const mix=a=>{for(let n=a.length-1;n>0;n--){const k=Math.floor(Math.random()*(n+1));[a[n],a[k]]=[a[k],a[n]]}return a};
 function add(t,f){const b=document.createElement("button");b.textContent=t;b.onclick=f;$("a").append(b)}
-function menu(){$("q").textContent="🏁 Haydovchilik imtihoniga tayyormisiz? Marrani tanlang:";$("a").innerHTML="";$("msg").textContent="";$("next").hidden=true;$("bar").value=0;
-[[10,"🚗 Tezkor test: 10 savol"],[20,"🏆 Katta sinov: 20 savol"]].forEach(([n,t])=>add(t,()=>{L=mix([...Q]).slice(0,n);i=s=0;show()}))}
-function show(){const[q,c,...w]=L[i];$("q").textContent=(i+1)+"/"+L.length+". "+q;$("a").innerHTML="";$("msg").textContent="";$("next").hidden=true;$("bar").max=L.length;$("bar").value=i;
-mix([c,...w]).forEach(t=>add(t,()=>{[...$("a").children].forEach(x=>x.disabled=true);const ok=t===c;if(ok)s++;$("bar").value=i+1;const m=$("msg");m.style.color=ok?"var(--ok)":"var(--no)";m.textContent=ok?"✅ To‘g‘ri!":"❌ To‘g‘ri javob: "+c;const end=i===L.length-1;if(end){const p=s/L.length;m.textContent+=" Natija: "+s+"/"+L.length+". "+(p>=.9?"🏆 Zo‘r haydovchi!":p>=.7?"👍 Yaxshi, yana biroz mashq!":"📚 Darsga kelish vaqti!")}$("next").textContent=end?"🔁 Qayta boshlash":"Keyingi savol ➡️";$("next").hidden=false}))}
-$("next").onclick=()=>{if(i===L.length-1)menu();else{i++;show()}};menu();
+function clear(t){$("q").textContent=t;$("a").innerHTML="";$("msg").textContent="";$("msg").className="";$("next").hidden=true}
+function start(n){let pool=mix(Q.filter(x=>!seen.includes(x)));if(pool.length<n){seen=[];pool=mix([...Q])}L=pool.slice(0,n);seen.push(...L);i=s=streak=0;show()}
+function menu(){clear("🏁 Imtihonga tayyormisiz? Marrani tanlang:");$("bar").value=0;add("🚗 Tezkor test: 10 savol",()=>start(10));add("🏆 Katta sinov: 20 savol",()=>start(20))}
+function show(){const[q,c,...w]=L[i];clear((i+1)+"/"+L.length+". "+q);$("bar").max=L.length;$("bar").value=i;
+mix([c,...w]).forEach(t=>add(t,e=>{const btn=e.currentTarget,ok=t===c;[...$("a").children].forEach(x=>{x.disabled=true;if(x.textContent===c){x.classList.add("good");x.textContent="✅ "+c}});
+if(ok){s++;streak++}else{streak=0;btn.classList.add("bad");btn.textContent="❌ "+t}
+const m=$("msg");m.className=ok?"good":"bad";m.textContent=ok?"✅ TO‘G‘RI!"+(streak>2?" 🔥 Ketma-ket "+streak+" ta!":""):"❌ NOTO‘G‘RI! To‘g‘ri javob yashil rangda.";
+$("bar").value=i+1;$("next").textContent=i===L.length-1?"🏁 Natijani ko‘rish":"Keyingi savol ➡️";$("next").hidden=false}))}
+function result(){const p=s/L.length;clear((p>=.9?"🏆 Zo‘r haydovchi!":p>=.7?"👍 Yaxshi, yana biroz mashq!":"📚 Darsga kelish vaqti!")+" To‘g‘ri: "+s+", noto‘g‘ri: "+(L.length-s));
+const n=L.length;add("🔁 Yangi test boshlash",()=>start(n));add("📋 Bosh menyu",menu)}
+$("next").onclick=()=>{if(i===L.length-1)result();else{i++;show()}};menu();
 </script>
 <script>
 document.getElementById("yform").onsubmit=e=>{e.preventDefault();
